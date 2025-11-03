@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Tuan10_Bai10.Models.SanPham>
+
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4 fw-bold text-primary">
+        <i class="fa-solid fa-book-open"></i> Danh sách Tiểu Thuyết Nước Ngoài
+    </h2>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0 rounded-3">
+                    <img src="~/Content/Images/@item.HinhAnh"
+                         class="card-img-top"
+                         alt="@item.TenSP"
+                         style="height:250px; object-fit:cover;">
+
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">@item.TenSP</h5>
+                        <p class="text-muted">@item.MoTa</p>
+                        <h6 class="text-danger fw-bold">
+                            @string.Format("{0:N0} ₫", item.DonGia)
+                        </h6>
+
+                        <p class="text-secondary mb-1">Tồn kho: <b>@item.SoLuongTon</b></p>
+
+                        <a href="@Url.Action("Bag", "SanPham", new { id = item.MaSP })"
+                           class="btn btn-outline-primary btn-sm rounded-pill mt-2">
+                            <i class="fa-solid fa-circle-info"></i> Thêm vào giỏ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .card {
+        transition: all 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+    .text-primary {
+        color: #007bff !important;
+    }
+</style>

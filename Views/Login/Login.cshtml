@@ -1,0 +1,30 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="card shadow-lg p-4" style="width: 400px;">
+        <h2 class="card-title text-center mb-4 fw-bold text-primary">Đăng nhập</h2>
+
+        @using (Html.BeginForm("Login", "Login", FormMethod.Post))
+        {
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Tên đăng nhập</label>
+                <input type="text" name="TenKH" class="form-control rounded-pill shadow-sm" placeholder="Nhập tên khách hàng..." required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Mật khẩu</label>
+                <input type="password" name="Password" class="form-control rounded-pill shadow-sm text-center" placeholder="Nhập mật khẩu..." required />
+            </div>
+
+            <button type="submit" class="btn btn-danger w-100 fw-semibold rounded-pill shadow-sm">Đăng nhập</button>
+
+            if (@ViewBag.TB != null)
+            {
+                <p class="text-danger text-center mt-3 fw-semibold">@ViewBag.TB</p>
+            }
+        }
+    </div>
+</main>

@@ -1,0 +1,84 @@
+﻿
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@model Tuan10_Bai10.Models.KhachHang
+
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-lg border-0 rounded-4">
+            <div class="card-header text-center text-white fw-bold py-3"
+                 style="background: linear-gradient(90deg, #7b2ff7, #9c27b0); border-radius: 1rem 1rem 0 0; font-weight:bold">
+                Đăng ký thành viên
+            </div>
+
+            <div class="card-body px-4 py-4" style="background-color: #f9f6fc;">
+                @using (Html.BeginForm("Register", "KhachHang", FormMethod.Post))
+                {
+
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.TenKH, new { @class = "form-label fw-semibold text-secondary" })
+                        @Html.TextBoxFor(m => m.TenKH, new { @class = "form-control rounded-3 border-1 border-secondary-subtle", placeholder = "Tạo tên đăng nhập..." })
+                        @Html.ValidationMessageFor(m => m.TenKH, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.Password, new { @class = "form-label fw-semibold text-secondary" })
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control rounded-3 border-1 border-secondary-subtle", placeholder = "Nhập mật khẩu..." })
+                        @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger small" })
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-gradient fw-semibold px-4 py-2 rounded-3">
+                            Đăng ký
+                        </button>
+                    </div>
+
+                    <p class="text-danger text-center mt-3 fw-semibold">@ViewBag.ThongBao</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(180deg, #f7f1ff 0%, #f2e6ff 100%);
+    }
+
+    .btn-gradient {
+        background: linear-gradient(90deg, #8e24aa, #7b2ff7);
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(90deg, #6a1b9a, #9c27b0);
+            transform: translateY(-2px);
+        }
+
+    .form-control:focus {
+        box-shadow: 0 0 6px rgba(123, 47, 247, 0.3);
+        border-color: #9c27b0;
+    }
+
+
+    .card, .container {
+        border: 1px solid #c77dff;
+        box-shadow: 0 0 8px rgba(123,44,191,0.2);
+        background-color: #fffdfc;
+        border-radius: 1rem;
+    }
+
+    .text-secondary {
+        color: #5e548e !important;
+    }
+
+    h1, h2, h3 {
+        color: #5a189a; /* đồng nhất tiêu đề */
+    }
+</style>
